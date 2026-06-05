@@ -1,0 +1,195 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body { direction: rtl; }
+
+  .page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 40%, #e8a0a0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .heart-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp 6s ease-in-out infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-10deg); opacity: 0.2; }
+    50%  { transform: translateY(-30px) rotate(10deg); opacity: 0.5; }
+    100% { transform: translateY(0) rotate(-10deg); opacity: 0.2; }
+  }
+
+  .letter-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .browser-bar {
+    background: #e8e0d8;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-red    { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green  { background: #28c840; }
+
+  .letter-card {
+    background: #fdf0f0;
+    border-radius: 0 0 12px 12px;
+    padding: 2rem 2.5rem 2.5rem;
+    text-align: right;
+    direction: rtl;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .hearts-top {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.2rem;
+    font-size: 1.6rem;
+  }
+
+  .letter-title {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    font-style: italic;
+    color: #8b1a1a;
+    text-align: center;
+    margin-bottom: 1.8rem;
+    letter-spacing: 1px;
+  }
+
+  .letter-body {
+    font-family: 'Amiri', serif;
+    font-size: 1.15rem;
+    line-height: 2;
+    color: #3a2020;
+  }
+
+  .letter-body p {
+    margin-bottom: 1.1rem;
+  }
+
+  .letter-body .salutation {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #8b1a1a;
+    margin-bottom: 1rem;
+  }
+
+  .signature {
+    margin-top: 1.8rem;
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #8b1a1a;
+    text-align: center;
+    border-top: 1px dashed #d49090;
+    padding-top: 1rem;
+  }
+
+  .hearts-scatter {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.12;
+    font-size: 3rem;
+  }
+
+  .hs1 { top: -10px; left: -10px; transform: rotate(-20deg); }
+  .hs2 { bottom: 20px; left: -5px; transform: rotate(15deg); font-size: 2rem; }
+</style>
+
+<div class="page" dir="rtl">
+  <div class="heart-bg" id="heartBg"></div>
+
+  <div class="letter-wrapper">
+    <div class="browser-bar">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+    </div>
+    <div class="letter-card">
+      <span class="hearts-scatter hs1">♥</span>
+      <span class="hearts-scatter hs2">♥</span>
+
+      <div class="hearts-top">♥ ♥ ♥ ♥ ♥ ♥ ♥</div>
+
+      <div class="letter-title">صفصوفة</div>
+
+      <div class="letter-body">
+        <p class="salutation">يا أغلى حاجة عندي،</p>
+
+        <p>
+          مش عارف أبدأ منين، بس حاسس إن القلم مش هيعبّر عن اللي جوّايا.
+          إنتي مش بس حبيبتي — إنتي الراحة اللي بلاقيها لما يتعب العالم منّي.
+        </p>
+
+        <p>
+          كل يوم بيفضل عندي دليل جديد إن ربنا بيحبني — وأكبر دليل
+          إنك إنتي اللي موجودة في حياتي.
+          بشكرك يا صفاء إنك معايا، ده نعمة مش كل حد بيلاقيها.
+        </p>
+
+        <p>
+          بحبك مش لأنك كاملة، بحبك لأن كل حاجة فيكي بتخليني أحسن.
+          ابتسامتك بتغير يومي، وصوتك بيطمن قلبي زيّ ما ماحدش غيركي يعرف يعمل.
+        </p>
+
+        <p>
+          إنتي أحسن حاجة حصلت في حياتي من غير مزايدة ولا كلام فاضي —
+          ده حقيقي زيّ ما بتعرفيه إنتي كمان.
+        </p>
+
+        <div class="signature">
+          بيحبك لآخر نفَس ♥
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const bg = document.getElementById('heartBg');
+  const hearts = ['♥', '♡'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating-heart';
+    el.textContent = hearts[Math.random() > 0.5 ? 0 : 1];
+    el.style.left = Math.random() * 95 + '%';
+    el.style.top = Math.random() * 90 + '%';
+    el.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+    el.style.color = Math.random() > 0.5 ? '#fff' : '#ffb3b3';
+    el.style.animationDelay = Math.random() * 5 + 's';
+    el.style.animationDuration = (4 + Math.random() * 4) + 's';
+    bg.appendChild(el);
+  }
+</script>
